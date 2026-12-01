@@ -1,0 +1,14 @@
+const KEY = import.meta.env.VITE_PIXABAY_KEY;
+
+export async function searchVideos(query, { signal } = {}) {
+  const url = `https://pixabay.com/api/videos/?key=${KEY}&q=${encodeURIComponent(query)}&per_page=12`;
+
+  const res = await fetch(url, { signal });
+
+  if (!res.ok) {
+    throw new Error(`Pixabay returned ${res.status}`);
+  }
+
+  const data = await res.json();
+  return data.hits;
+}
