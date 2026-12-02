@@ -43,9 +43,6 @@ function Home() {
           const el = entry.target.querySelector('video');
           if (!el) return;
 
-          //test
-          console.log('intersect', entry.isIntersecting, entry.intersectionRatio)
-
           if (entry.isIntersecting) {
           el.play().catch(() => {});
         } else {
