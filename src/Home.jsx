@@ -66,7 +66,9 @@ function Home() {
   }, [videos, loading]);
 
   const hero = videos[26] ?? videos[videos.length - 1];
-  const gridVideos = videos.filter(video => video.id !== hero?.id);
+  const visible = videos.filter(video => video.id !== hero?.id);
+  const gridVideos = visible.slice(0, visible.length - (visible.length % 3));
+
 
   return (
     <>
