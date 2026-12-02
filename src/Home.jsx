@@ -8,6 +8,7 @@ function Home() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
   const [query, setQuery] = useState('ocean');
+  const [input, setInput] = useState('ocean');
 
   useEffect(() => {
     const controller = new AbortController();
@@ -23,13 +24,18 @@ function Home() {
     return () => controller.abort();
   }, [query]);
 
+  useEffect(() => {
+    const timer = setTimeout(() => setQuery(input), 400);
+    return () => clearTimeout(timer);
+  }, [input]);
+
   return (
   <>
     <input
       className="search"
       type="text"
-      value={query}
-      onChange={e => setQuery(e.target.value)}
+      value={input}
+      onChange={e => setInput(e.target.value)}
       placeholder="Search clips…"
     />
 
