@@ -249,3 +249,25 @@ body {
 .search-field:focus {
   outline: 1px solid var(--accent);
 }
+
+.more {
+  display: flex;
+  justify-content: center;
+  padding: 24px 0 40px;
+}
+
+.btn-load {
+  padding: 10px 24px;
+  border: none;
+  border-radius: 4px;
+  background: var(--accent);
+  color: #000;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-load:disabled {
+  opacity: 0.5;
+  cursor: default;
+}

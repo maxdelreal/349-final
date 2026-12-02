@@ -1,7 +1,7 @@
 const KEY = import.meta.env.VITE_PIXABAY_KEY;
 
-export async function searchVideos(query, { signal, perPage = 50 } = {}) {
-  const url = `https://pixabay.com/api/videos/?key=${KEY}&q=${encodeURIComponent(query)}&per_page=${perPage}`;
+export async function searchVideos(query, { signal, perPage = 50, page = 1 } = {}) {
+  const url = `https://pixabay.com/api/videos/?key=${KEY}&q=${encodeURIComponent(query)}&per_page=${perPage}&page=${page}`;
 
   const res = await fetch(url, { signal });
 

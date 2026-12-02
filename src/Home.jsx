@@ -10,6 +10,7 @@ function Home() {
   const [error, setError] = useState(null);
   const [query, setQuery] = useState('ocean');
   const [input, setInput] = useState('ocean');
+  const [page, setPage] = useState(1);
   const gridRef = useRef(null);
 
   // Fetch videos whenever the query changes
@@ -17,19 +18,21 @@ function Home() {
     const controller = new AbortController();
     setLoading(true);
 
-    searchVideos(query, { signal: controller.signal })
-      .then(setVideos)
+    searchVideos(query, { signal: controller.signal, page })
+      .then(results => {
+        setVideos(prev => (page === 1 ? results : [...prev, ...results]));
+      })
       .catch(err => {
         if (err.name !== 'AbortError') setError(err.message);
       })
       .finally(() => setLoading(false));
 
     return () => controller.abort();
-  }, [query]);
+  }, [query, page]);
 
   //Debouncing the input to avoid too many requests
   useEffect(() => {
-    const timer = setTimeout(() => setQuery(input), 400);
+    const timer = setTimeout(() => {setPage(1); setQuery(input)}, 400);
     return () => clearTimeout(timer);
   }, [input]);
 
@@ -62,27 +65,42 @@ function Home() {
   return () => observer.disconnect();
   }, [videos, loading]);
 
-  const hero = videos[49] ?? videos[videos.length - 1];
-  const gridVideos = videos.slice(0,12);
+  const hero = videos[26] ?? videos[videos.length - 1];
+  const gridVideos = videos.filter(video => video.id !== hero?.id);
 
   return (
-  <>
-    <SearchBox value={input} onChange={setInput} />
+    <>
+      <SearchBox value={input} onChange={setInput} />
 
-    {loading && <p>Loading…</p>}
-    {error && <p>Something went wrong: {error}</p>}
+      {loading && videos.length === 0 && <p>Loading…</p>}
+      {error && <p>Something went wrong: {error}</p>}
 
-    {!loading && !error && (
-      <>
-        <Hero video={hero} />
-        <div className="grid" ref={gridRef}>
-          {gridVideos.map(video => (
-            <VideoCard key={video.id} video={video} />
-          ))}
-        </div>
-      </>
-    )}
-  </>
+      {videos.length > 0 && (
+        <>
+          <Hero video={hero} />
+
+          <div className="divider">
+            <h2>More clips</h2>
+          </div>
+
+          <div className="grid" ref={gridRef}>
+            {gridVideos.map(video => (
+              <VideoCard key={video.id} video={video} />
+            ))}
+          </div>
+
+          <div className="more">
+            <button
+              className="btn-load"
+              onClick={() => setPage(p => p + 1)}
+              disabled={loading}
+            >
+              {loading ? 'Loading…' : 'Load More'}
+            </button>
+          </div>
+        </>
+      )}
+    </>
   );
 }
 
