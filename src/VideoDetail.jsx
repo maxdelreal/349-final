@@ -27,19 +27,41 @@ function VideoDetail() {
   }, [id]);
 
   // pull related clips using this video's first tag
-  useEffect(() => {
-    if (!video) return;
-    const controller = new AbortController();
-    const tag = video.tags.split(',')[0].trim();
+  // pull related clips, ranked by how many tags they share
+useEffect(() => {
+  if (!video) return;
+  const controller = new AbortController();
 
-    searchVideos(tag, { signal: controller.signal, perPage: 10 })
-      .then(results => {
-        setSimilar(results.filter(v => v.id !== video.id).slice(0, 6));
+  const myTags = video.tags.split(',').map(t => t.trim().toLowerCase());
+  const topTags = myTags.slice(0, 5);
+
+  Promise.all(
+    topTags.slice(0, 3).map(tag =>
+      searchVideos(tag, { signal: controller.signal, perPage: 20 }).catch(() => [])
+    )
+  ).then(pages => {
+    // pool every candidate, de-duplicated by id
+    const pool = new Map();
+    pages.flat().forEach(v => {
+      if (v.id !== video.id) pool.set(v.id, v);
+    });
+
+    // score by exact tag overlap, keep the best six
+    const best = [...pool.values()]
+      .map(v => {
+        const theirTags = v.tags.split(',').map(t => t.trim().toLowerCase());
+        return { video: v, score: topTags.filter(t => theirTags.includes(t)).length };
       })
-      .catch(() => {});
+      .filter(entry => entry.score > 0)
+      .sort((a, b) => b.score - a.score)
+      .slice(0, 6)
+      .map(entry => entry.video);
 
-    return () => controller.abort();
-  }, [video]);
+    setSimilar(best);
+  }).catch(() => {});
+
+  return () => controller.abort();
+}, [video]);
 
   if (loading) return <p>Loading…</p>;
   if (error) return <p>Something went wrong: {error}</p>;
