@@ -28,7 +28,7 @@ function VideoDetail() {
 
   return (
     <article className="detail">
-      <Link to="/">← Back to grid</Link>
+      <Link to={`/video/${video.id}`} className="card" onMouseEnter={handleEnter} onMouseLeave={handleLeave}></Link>
 
       <video
         src={video.videos.large.url}

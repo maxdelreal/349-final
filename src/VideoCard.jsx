@@ -1,4 +1,5 @@
 import { useRef } from 'react';
+import { Link } from 'react-router-dom';
 
 function VideoCard({ video }) {
   const videoRef = useRef(null);
@@ -18,7 +19,8 @@ function VideoCard({ video }) {
   const title = video.tags.split(',').slice(0, 3).join(', ');
 
   return (
-    <div
+    <Link
+      to={`/video/${video.id}`}
       className="card"
       onMouseEnter={handleEnter}
       onMouseLeave={handleLeave}
@@ -36,7 +38,7 @@ function VideoCard({ video }) {
         <h3>{title}</h3>
         <span>{video.duration}s · {video.user}</span>
       </div>
-    </div>
+    </Link>
   );
 }
 

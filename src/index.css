@@ -123,3 +123,9 @@ code {
   display: block;
   background: #111;
 }
+
+.card {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+}
