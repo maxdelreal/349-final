@@ -9,7 +9,9 @@ function Home() {
   const [error, setError] = useState(null);
   const [query, setQuery] = useState('ocean');
   const [input, setInput] = useState('ocean');
+  const gridRef = useRef(null);
 
+  // Fetch videos whenever the query changes
   useEffect(() => {
     const controller = new AbortController();
     setLoading(true);
@@ -24,10 +26,41 @@ function Home() {
     return () => controller.abort();
   }, [query]);
 
+  //Debouncing the input to avoid too many requests
   useEffect(() => {
     const timer = setTimeout(() => setQuery(input), 400);
     return () => clearTimeout(timer);
   }, [input]);
+
+  useEffect(() => {
+    if (window.matchMedia('(hover: hover)').matches) return;
+    if (!gridRef.current) return;
+
+    const observer = new IntersectionObserver(
+      entries => {
+        entries.forEach(entry => {
+          const el = entry.target.querySelector('video');
+          if (!el) return;
+
+          if (entry.isIntersecting) {
+          el.play().catch(() => {});
+        } else {
+          el.pause();
+          el.currentTime = 0;
+        }
+      });
+    },
+    { threshold: 0.5 }
+  );
+
+  gridRef.current.querySelectorAll('.card').forEach(card => {
+    observer.observe(card);
+  });
+
+  return () => observer.disconnect();
+  }, [videos]);
+
+
 
   return (
   <>
