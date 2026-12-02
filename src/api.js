@@ -12,3 +12,16 @@ export async function searchVideos(query, { signal } = {}) {
   const data = await res.json();
   return data.hits;
 }
+
+export async function getVideoById(id, { signal } = {}) {
+  const url = `https://pixabay.com/api/videos/?key=${KEY}&id=${id}`;
+
+  const res = await fetch(url, { signal });
+
+  if (!res.ok) {
+    throw new Error(`Pixabay returned ${res.status}`);
+  }
+
+  const data = await res.json();
+  return data.hits[0] ?? null;
+}
