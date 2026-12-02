@@ -2,6 +2,7 @@ import { useEffect, useState, useRef } from 'react';
 import { searchVideos } from './api';
 import VideoCard from './VideoCard';
 import Hero from './Hero';
+import SearchBox from './SearchBox';
 
 function Home() {
   const [videos, setVideos] = useState([]);
@@ -61,26 +62,21 @@ function Home() {
   return () => observer.disconnect();
   }, [videos, loading]);
 
-
+  const hero = videos[49] ?? videos[videos.length - 1];
+  const gridVideos = videos.slice(0,12);
 
   return (
   <>
-    <input
-      className="search"
-      type="text"
-      value={input}
-      onChange={e => setInput(e.target.value)}
-      placeholder="Search clips…"
-    />
+    <SearchBox value={input} onChange={setInput} />
 
     {loading && <p>Loading…</p>}
     {error && <p>Something went wrong: {error}</p>}
 
     {!loading && !error && (
       <>
-        <Hero video={videos[0]} />
+        <Hero video={hero} />
         <div className="grid" ref={gridRef}>
-          {videos.map(video => (
+          {gridVideos.map(video => (
             <VideoCard key={video.id} video={video} />
           ))}
         </div>
