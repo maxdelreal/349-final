@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useRef } from 'react';
 import { searchVideos } from './api';
 import VideoCard from './VideoCard';
 import Hero from './Hero';
@@ -32,6 +32,7 @@ function Home() {
     return () => clearTimeout(timer);
   }, [input]);
 
+  //mobile autoplay that pauses when the video is not in viewI 
   useEffect(() => {
     if (window.matchMedia('(hover: hover)').matches) return;
     if (!gridRef.current) return;
@@ -41,6 +42,9 @@ function Home() {
         entries.forEach(entry => {
           const el = entry.target.querySelector('video');
           if (!el) return;
+
+          //test
+          console.log('intersect', entry.isIntersecting, entry.intersectionRatio)
 
           if (entry.isIntersecting) {
           el.play().catch(() => {});
@@ -58,7 +62,7 @@ function Home() {
   });
 
   return () => observer.disconnect();
-  }, [videos]);
+  }, [videos, loading]);
 
 
 
@@ -78,7 +82,7 @@ function Home() {
     {!loading && !error && (
       <>
         <Hero video={videos[0]} />
-        <div className="grid">
+        <div className="grid" ref={gridRef}>
           {videos.map(video => (
             <VideoCard key={video.id} video={video} />
           ))}
