@@ -1,13 +1,12 @@
 import { Routes, Route, Link } from 'react-router-dom';
 import Home from './Home';
 import VideoDetail from './VideoDetail';
+import Header from './Header';
 
 function App() {
   return (
     <div>
-      <header>
-        <Link to="/"><h1>FirstView</h1></Link>
-      </header>
+      <Header/>
 
       <Routes>
         <Route path="/" element={<Home />} />
