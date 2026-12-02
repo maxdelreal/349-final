@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { searchVideos } from './api';
 import VideoCard from './VideoCard';
+import Hero from './Hero';
 
 function Home() {
   const [videos, setVideos] = useState([]);
@@ -25,6 +26,7 @@ function Home() {
 
   return (
   <>
+    <Hero video={videos[0]} />
     <div className="divider">
       <h2>More clips</h2>
     </div>
