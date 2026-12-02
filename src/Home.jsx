@@ -7,11 +7,13 @@ function Home() {
   const [videos, setVideos] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
+  const [query, setQuery] = useState('ocean');
 
   useEffect(() => {
     const controller = new AbortController();
+    setLoading(true);
 
-    searchVideos('ocean', { signal: controller.signal })
+    searchVideos(query, { signal: controller.signal })
       .then(setVideos)
       .catch(err => {
         if (err.name !== 'AbortError') setError(err.message);
@@ -19,25 +21,33 @@ function Home() {
       .finally(() => setLoading(false));
 
     return () => controller.abort();
-  }, []);
-
-  if (loading) return <p>Loading…</p>;
-  if (error) return <p>Something went wrong: {error}</p>;
+  }, [query]);
 
   return (
   <>
-    <Hero video={videos[0]} />
-    <div className="divider">
-      <h2>More clips</h2>
-    </div>
+    <input
+      className="search"
+      type="text"
+      value={query}
+      onChange={e => setQuery(e.target.value)}
+      placeholder="Search clips…"
+    />
 
-    <div className="grid">
-      {videos.map(video => (
-        <VideoCard key={video.id} video={video} />
-      ))}
-    </div>
+    {loading && <p>Loading…</p>}
+    {error && <p>Something went wrong: {error}</p>}
+
+    {!loading && !error && (
+      <>
+        <Hero video={videos[0]} />
+        <div className="grid">
+          {videos.map(video => (
+            <VideoCard key={video.id} video={video} />
+          ))}
+        </div>
+      </>
+    )}
   </>
   );
 }
 
-export default Home;
+export default Home
