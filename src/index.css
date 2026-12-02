@@ -115,3 +115,27 @@ header h1 {
   color: var(--accent);
   font-size: 14px;
 }
+
+.divider {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  margin: 28px 10px 14px;
+}
+
+.divider::before,
+.divider::after {
+  content: "";
+  flex: 1;
+  height: 2px;
+  background: var(--accent);
+}
+
+.divider h2 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--accent);
+}

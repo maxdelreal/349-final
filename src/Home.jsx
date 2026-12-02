@@ -24,11 +24,17 @@ function Home() {
   if (error) return <p>Something went wrong: {error}</p>;
 
   return (
+  <>
+    <div className="divider">
+      <h2>More clips</h2>
+    </div>
+
     <div className="grid">
       {videos.map(video => (
         <VideoCard key={video.id} video={video} />
       ))}
     </div>
+  </>
   );
 }
 
